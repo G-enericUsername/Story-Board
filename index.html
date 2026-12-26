@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StoryBoard</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./icons.js"></script>
+  <script defer src="./model.js"></script>
+  <script defer src="./colors.js"></script>
+  <script defer src="./canvas.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img width="35" height="35" src="./assets/mark.svg" alt="">
+      <span>StoryBoard</span>
+      <button class="icon-btn" id="toggle-library" data-icon="panel" title="Toggle sidebar" aria-label="Toggle sidebar" aria-controls="library"></button>
+    </div>
+    <div class="toolbar">
+      <button class="project-btn" id="project" aria-haspopup="true" title="Manage projects">
+        <i data-icon="folder"></i><strong id="project-name"></strong><i data-icon="down"></i>
+      </button>
+      <span class="status" id="status" role="status"></span>
+      <div class="grow"></div>
+      <div class="history">
+        <button class="icon-btn" data-icon="undo" id="undo" aria-label="Undo" title="Undo (Ctrl Z)"></button>
+        <button class="icon-btn" data-icon="redo" id="redo" aria-label="Redo" title="Redo (Ctrl Y or Ctrl Shift Z)"></button>
+      </div>
+      <button class="btn" id="preview" title="Preview dialogue" aria-label="Preview"><i data-icon="play"></i><span>Preview</span></button>
+      <button class="btn primary" id="export" title="Export project" aria-label="Export"><i data-icon="download"></i><span>Export</span></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside id="library" aria-label="Node library and characters">
+      <div class="scroll">
+        <section>
+          <h2>Node library</h2>
+          <div id="templates"></div>
+        </section>
+        <section>
+          <div class="row section-header">
+            <h2>Characters</h2>
+            <button id="add-character" class="icon-btn" data-icon="plus" title="New character" aria-label="New character"></button>
+          </div>
+          <div id="cast"></div>
+        </section>
+      </div>
+      <button id="help" class="footer-link"><i data-icon="help"></i>Help &amp; shortcuts<i data-icon="keyboard"></i></button>
+    </aside>
+    <main id="viewport" tabindex="0" aria-label="Dialogue canvas">
+      <div id="world">
+        <div id="frames"></div>
+        <svg id="links" width="1" height="1" xmlns="http://www.w3.org/2000/svg" aria-label="Connections"></svg>
+        <div id="cards"></div>
+      </div>
+      <div id="empty" hidden>
+        <i data-icon="flow"></i>
+        <h1>Start a conversation</h1>
+        <p>Drag a node onto the canvas or click one in the library.</p>
+        <button class="btn primary" id="add-start"><i data-icon="plus"></i>Add a start node</button>
+      </div>
+      <div id="canvas-tools" class="overlay">
+        <div class="control-bar">
+          <button class="icon-btn" id="select" data-icon="pointer" aria-label="Select" title="Select (V)"></button>
+          <button class="icon-btn" id="hand" data-icon="hand" aria-label="Pan" title="Pan (H or hold Space)"></button>
+        </div>
+        <div class="control-bar">
+          <button class="icon-btn" id="zoom-out" data-icon="minus" aria-label="Zoom out" title="Zoom out (-)"></button>
+          <button id="zoom" title="Reset zoom to 100%"></button>
+          <button class="icon-btn" id="zoom-in" data-icon="plus" aria-label="Zoom in" title="Zoom in (+)"></button>
+          <div class="divider"></div>
+          <button class="icon-btn" id="fit" data-icon="fit" aria-label="Fit to view" title="Fit to view (F)"></button>
+        </div>
+      </div>
+      <div class="overlay" id="minimap">
+        <svg viewBox="0 0 178 98" role="img" aria-label="Canvas overview"></svg>
+        <button class="icon-btn" id="toggle-map" data-icon="map" title="Toggle minimap" aria-label="Toggle minimap"></button>
+      </div>
+      <div class="overlay" id="tip" hidden></div>
+    </main>
+  </div>
+  <div id="menu" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <input type="file" accept=".json,application/json" hidden id="open-json">
+  <div id="toast" hidden role="status"></div>
+</body>
+</html>
